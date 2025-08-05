@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Đang kết nối...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="font-family: sans-serif; text-align: center; padding-top: 50px;">
+  <h2>Chúng tôi đang hoàn tất kết nối...</h2>
+  <p>Bạn sẽ được chuyển hướng sau vài giây...</p>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const fullName = params.get("name");
+    const email = params.get("email");
+
+    if (fullName && email) {
+      fetch("https://script.google.com/macros/s/AKfycbwOwlyHEgwLF6c0yPd2mdtwji8XI9JS4vLkO7gHVqKEHzfjn7Ei28nn791URvvEIwPP/exec", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          full_name: fullName,
+          email: email
+        })
+      }).then(() => {
+        setTimeout(() => {
+          window.location.href = "https://senvillagehoian.com";
+        }, 2000);
+      }).catch(() => {
+        window.location.href = "https://senvillagehoian.com";
+      });
+    } else {
+      window.location.href = "https://senvillagehoian.com";
+    }
+  </script>
+</body>
+</html>
